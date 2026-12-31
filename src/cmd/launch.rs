@@ -1346,7 +1346,17 @@ fn sandbox_state(name: &str) -> anyhow::Result<Vec<sandbox::State>> {
             Dir(opencode::opencode_state_dir()?),
             Dir(xdg("XDG_CACHE_HOME", ".cache").join("opencode")),
         ],
-        "codex" => vec![Dir(codex::codex_dir()?)],
+        "codex" => {
+            // llmman writes the model list to ~/.codex, and codex itself
+            // reads $CODEX_HOME when it is set, so share both.
+            let default = codex::codex_dir()?;
+            let home = codex::codex_home()?;
+            if home == default {
+                vec![Dir(default)]
+            } else {
+                vec![Dir(default), Dir(home)]
+            }
+        }
         "pi" => vec![Dir(pi::pi_agent_dir()?)],
         "omp" => vec![Dir(omp::omp_agent_dir()?)],
         "cline" => vec![Dir(cline::cline_dir()?)],

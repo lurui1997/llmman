@@ -279,7 +279,7 @@ pub(super) fn codex_dir() -> anyhow::Result<PathBuf> {
 
 /// The directory the launched codex reads its config from: `$CODEX_HOME` when the caller set it
 /// (codex inherits it), else [`codex_dir`]. The trust decision is read there, not in `~/.codex`.
-fn codex_home() -> anyhow::Result<PathBuf> {
+pub(super) fn codex_home() -> anyhow::Result<PathBuf> {
     codex_home_of(std::env::var_os("CODEX_HOME"))
 }
 
